@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Open in Freedium",
+  "version": "1.0",
+  "description": "Right-click any link to open it via Freedium.",
+  "permissions": ["contextMenus", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
