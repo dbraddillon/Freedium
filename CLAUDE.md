@@ -19,6 +19,12 @@ Manifest V3 Chrome extension for Brave. Adds a right-click context menu item on 
 
 No build step. No dependencies.
 
+## Distribution
+
+Not published to the Chrome Web Store — shared directly (zip) with a handful of people via Dropbox. Loaded as an unpacked extension per the steps above.
+
+**On any update:** rebuild the share zip and drop it at `C:\Users\local-admin\Dropbox\Freedium\Freedium.zip` (overwrite in place — Dropbox syncs the new version out). Zip contents are end-user-only: `manifest.json`, `background.js`, `options.html`, `options.js`, plus a plain-language `README.txt`. Never include `CLAUDE.md`, `.git`, `.vs`, or `docs/` — those are dev-facing, not for friends. `SendUserFile` chat attachments alone aren't a reliable hand-off — the Dropbox folder is the actual distribution point. `freedium-mirror.cfd` is confirmed by the Freedium maintainer (ZhymabekRoman) as an official mirror, not a random third-party clone — see [Codeberg issue #54](https://codeberg.org/Freedium-cfd/web/issues/54). It exists because `freedium.cfd` had a DNS outage starting Oct 2025; the mirror isn't listed in Freedium's own README/org profile as canonical, so if it ever goes stale, check that issue tracker for the current working domain before re-pointing `background.js`.
+
 ## Key Design Decisions
 
 - No popup or toolbar action — context menu only, keeps it minimal
