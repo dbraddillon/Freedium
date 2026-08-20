@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Open in Freedium — Settings</title>
+  <style>
+    body {
+      font: 14px system-ui, sans-serif;
+      width: 280px;
+      padding: 12px 16px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    p.hint {
+      color: #666;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <label>
+    <input type="checkbox" id="openInBackground">
+    Open links in background tab
+  </label>
+  <p class="hint">
+    When checked, "Open in Freedium" won't switch focus — the tab opens next
+    to your current tab so you can keep working and jump to it later.
+  </p>
+  <script src="options.js"></script>
+</body>
+</html>
