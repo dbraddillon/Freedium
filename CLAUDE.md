@@ -2,14 +2,19 @@
 
 ## What It Is
 
-Manifest V3 Chrome extension for Brave. Adds a right-click context menu item on any link: "Open in Freedium". Opens the full link URL via `https://freedium-mirror.cfd/<url>` in a new tab — useful for bypassing Medium paywalls. As of 2026-08, Freedium's backend also handles links from the NYT, Washington Post, Bloomberg, Reuters, The Economist, and Financial Times — the extension itself doesn't care, it just forwards whatever link URL you right-clicked.
+Manifest V3 Chrome extension for Brave. Adds a right-click context menu item, "Open in Freedium", in two places:
+
+- **On a link** — opens the link's target via `https://freedium-mirror.cfd/<url>` in a new tab.
+- **On empty page space** (i.e. you're already on the paywalled article) — replaces the current tab with the Freedium version of the page you're on, via `https://freedium-mirror.cfd/<current-page-url>`.
+
+Useful for bypassing paywalls. As of 2026-08, Freedium's backend also handles the NYT, Washington Post, Bloomberg, Reuters, The Economist, and Financial Times — the extension itself doesn't care, it just forwards whatever URL (link or current page) you right-clicked from.
 
 ## Files
 
 | File | Purpose |
 |------|---------|
 | `manifest.json` | Extension manifest (MV3) |
-| `background.js` | Service worker — registers context menu on install, handles clicks, reads the background-tab setting |
+| `background.js` | Service worker — registers context menu on install, handles clicks (link → new tab, page → tab replace), reads the background-tab setting |
 | `options.html` / `options.js` | Settings page (gear icon on `brave://extensions/`) — one checkbox, "Open links in background tab" |
 
 ## Load in Brave (unpacked)
@@ -29,6 +34,8 @@ Not published to the Chrome Web Store — shared directly (zip) with a handful o
 
 - No popup or toolbar action — context menu only, keeps it minimal
 - Background service worker (not popup.js) holds the listener — popup.js only runs while popup is open
-- Passes `info.linkUrl` in full — Freedium expects the complete original URL as the path argument
-- Default is background tab (`openInBackground: true` in `chrome.storage.sync`) — right-click a few links in a row without losing your place, then jump to the opened tabs when ready. Toggleable in the extension's options page for anyone who wants the old focus-switching behavior back.
-- New tab is inserted at `tab.index + 1` (right next to the tab you clicked from), not appended at the end of the tab strip — keeps multiple quick opens grouped together.
+- Passes `info.linkUrl` / `info.pageUrl` in full — Freedium expects the complete original URL as the path argument
+- One menu item covers both contexts (`contexts: ["page", "link"]`) — they're mutually exclusive per click, so it never shows twice. Handler branches on `info.linkUrl` presence to tell them apart.
+- Default is background tab for **link** clicks only (`openInBackground: true` in `chrome.storage.sync`) — right-click a few links in a row without losing your place, then jump to the opened tabs when ready. Toggleable in the extension's options page for anyone who wants the old focus-switching behavior back.
+- New tab (link case) is inserted at `tab.index + 1` (right next to the tab you clicked from), not appended at the end of the tab strip — keeps multiple quick opens grouped together.
+- **Page** clicks (right-click on empty space, not a link) use `chrome.tabs.update` to replace the current tab in place instead of opening a new one — the background-tab setting doesn't apply here. Rationale: if you're right-clicking the page itself, you're already looking at a paywall and want the Freedium version *now*, not queued in the background. No new permissions needed — `info.pageUrl` comes free with the click event.

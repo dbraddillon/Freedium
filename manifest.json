@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Open in Freedium",
-  "version": "1.1",
-  "description": "Right-click any link to open it via Freedium — works on Medium, NYT, WaPo, Bloomberg, Reuters, The Economist, and Financial Times links.",
+  "version": "1.2",
+  "description": "Right-click any link, or the paywalled page itself, to open it via Freedium — works on Medium, NYT, WaPo, Bloomberg, Reuters, The Economist, and Financial Times.",
   "permissions": ["contextMenus", "tabs", "storage"],
   "background": {
     "service_worker": "background.js"
